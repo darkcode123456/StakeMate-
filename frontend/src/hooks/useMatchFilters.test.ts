@@ -3,8 +3,6 @@ import { renderHook, act } from '@testing-library/react';
 import {
   useMatchFilters,
   parseFiltersFromSearchParams,
-  filtersToSearchParams,
-  PRESETS,
 } from './useMatchFilters';
 import * as matchesHook from './useMatches';
 import type { MatchSummary } from './useMatches';
@@ -43,7 +41,7 @@ describe('useMatchFilters URL synchronization', () => {
     },
   ];
 
-  const originalLocation = window.location;
+  const originalLocation = window.location.href;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -54,14 +52,12 @@ describe('useMatchFilters URL synchronization', () => {
       total: mockMatches.length,
     });
 
-    // Reset window.location to a clean state
-    delete (window as unknown as { location?: unknown }).location;
-    window.location = new URL('https://checkmate.example/matches') as unknown as Location;
     window.history.replaceState({}, '', '/matches');
   });
 
   afterEach(() => {
-    window.location = originalLocation;
+    window.history.replaceState({}, '', originalLocation);
+    vi.restoreAllMocks();
   });
 
   it('parses filters correctly from search params', () => {
@@ -80,9 +76,7 @@ describe('useMatchFilters URL synchronization', () => {
   });
 
   it('initializes filters from URL query string on mount', () => {
-    window.location = new URL(
-      'https://checkmate.example/matches?status=active&token=XLM&player=GACCOUNT_A&stakeMin=10&stakeMax=200'
-    ) as unknown as Location;
+    window.history.replaceState({}, '', '/matches?status=active&token=XLM&player=GACCOUNT_A&stakeMin=10&stakeMax=200');
 
     const { result } = renderHook(() => useMatchFilters());
 
@@ -137,9 +131,7 @@ describe('useMatchFilters URL synchronization', () => {
   });
 
   it('clears URL query parameters on reset', () => {
-    window.location = new URL(
-      'https://checkmate.example/matches?status=completed&player=GACCOUNT_C'
-    ) as unknown as Location;
+    window.history.replaceState({}, '', '/matches?status=completed&player=GACCOUNT_C');
 
     const { result } = renderHook(() => useMatchFilters());
     expect(result.current.filters.statuses).toEqual(['completed']);
@@ -153,9 +145,7 @@ describe('useMatchFilters URL synchronization', () => {
   });
 
   it('preserves unrelated search params when updating filters', () => {
-    window.location = new URL(
-      'https://checkmate.example/matches?theme=dark&admin=1'
-    ) as unknown as Location;
+    window.history.replaceState({}, '', '/matches?theme=dark&admin=1');
 
     const { result } = renderHook(() => useMatchFilters());
 
@@ -189,7 +179,7 @@ describe('useMatchFilters URL synchronization', () => {
     unmount();
 
     // 3. Re-render simulate page reload with the saved URL search string
-    window.location = new URL(`https://checkmate.example/matches${savedSearch}`) as unknown as Location;
+    window.history.replaceState({}, '', `/matches${savedSearch}`);
     const reloaded = renderHook(() => useMatchFilters());
 
     // 4. Assert round-trip state equality
@@ -206,9 +196,7 @@ describe('useMatchFilters URL synchronization', () => {
     const { result } = renderHook(() => useMatchFilters());
 
     act(() => {
-      window.location = new URL(
-        'https://checkmate.example/matches?status=expired&stakeMin=25'
-      ) as unknown as Location;
+      window.history.replaceState({}, '', '/matches?status=expired&stakeMin=25');
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
 

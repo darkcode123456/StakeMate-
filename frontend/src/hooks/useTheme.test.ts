@@ -2,7 +2,7 @@ import { renderHook, act } from '@testing-library/react';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { useTheme } from './useTheme';
 
-const STORAGE_KEY = 'checkmate-escrow-theme';
+const STORAGE_KEY = 'stakemate-theme';
 
 // jsdom does not implement matchMedia, so stub the system preference the
 // hook falls back to when no theme is stored.
@@ -27,6 +27,15 @@ describe('useTheme localStorage persistence', () => {
   });
 
   describe('reads the theme from localStorage on mount', () => {
+    it('carries an existing theme preference over to the StakeMate key', () => {
+      window.localStorage.setItem('checkmate-escrow-theme', 'dark');
+
+      const { result } = renderHook(() => useTheme());
+
+      expect(result.current.theme).toBe('dark');
+      expect(window.localStorage.getItem(STORAGE_KEY)).toBe('dark');
+    });
+
     it('uses the stored dark theme on mount', () => {
       window.localStorage.setItem(STORAGE_KEY, 'dark');
 

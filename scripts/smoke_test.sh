@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checkmate-Escrow smoke test: end-to-end match lifecycle verification
+# StakeMate smoke test: end-to-end match lifecycle verification
 # Tests: create_match → deposit → submit_result → verify payout on testnet
 set -euo pipefail
 

@@ -1,6 +1,6 @@
 # Upgrade Guide: v0.0.x → v0.1.0
 
-This guide explains how to safely upgrade a deployed Checkmate-Escrow contract
+This guide explains how to safely upgrade a deployed StakeMate contract
 from any **v0.0.x** release to **v0.1.0**.
 
 For a general reference on the upgrade mechanism, the automated test suite, and

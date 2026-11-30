@@ -1,5 +1,5 @@
 /**
- * Lighthouse CI configuration for the Checkmate-Escrow frontend.
+ * Lighthouse CI configuration for the StakeMate frontend.
  *
  * Enforces a minimum accessibility score of 90 so that any PR that
  * regresses the frontend's WCAG compliance is caught before it merges.

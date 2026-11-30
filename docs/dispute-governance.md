@@ -1,4 +1,4 @@
-# Checkmate-Escrow Dispute Governance Model
+# StakeMate Dispute Governance Model
 
 ## Overview
 

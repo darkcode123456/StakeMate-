@@ -70,6 +70,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Comprehensive test suite covering match creation, deposits, payouts, draws, cancellations, and error paths
 - Documentation: architecture overview, oracle design, threat model & security, deployment guide, error codes reference, interactive tutorial, and FAQ
 
-[Unreleased]: https://github.com/your-org/Checkmate-Escrow/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/your-org/Checkmate-Escrow/releases/tag/v1.0.0
+[Unreleased]: https://github.com/your-org/StakeMate/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/your-org/StakeMate/releases/tag/v1.0.0
 # Re-PR for changelog

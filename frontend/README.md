@@ -1,6 +1,6 @@
-# Checkmate-Escrow Frontend
+# StakeMate Frontend
 
-React + TypeScript + Vite frontend for the Checkmate-Escrow platform.
+React + TypeScript + Vite frontend for the StakeMate platform.
 
 ## Local Development
 

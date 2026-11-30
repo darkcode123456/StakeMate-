@@ -1,4 +1,4 @@
-# Checkmate-Escrow Demo: Testnet Walkthrough
+# StakeMate Demo: Testnet Walkthrough
 
 End-to-end walkthrough of a match lifecycle on Stellar testnet — deploy, fund, play, payout.
 

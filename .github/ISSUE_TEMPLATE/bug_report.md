@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a reproducible bug in Checkmate-Escrow
+about: Report a reproducible bug in StakeMate
 title: "[Bug] "
 labels: bug
 assignees: ''

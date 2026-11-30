@@ -1,7 +1,7 @@
 /**
  * useMatchWebSocket
  *
- * React hook that maintains a WebSocket connection to the Checkmate-Escrow
+ * React hook that maintains a WebSocket connection to the StakeMate
  * real-time server and delivers match events to the caller.
  *
  * Features:
@@ -110,7 +110,7 @@ const BASE_BACKOFF_MS = 1_000;
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
 /**
- * Connects to the Checkmate-Escrow WebSocket server and subscribes to
+ * Connects to the StakeMate WebSocket server and subscribes to
  * real-time match events for the given match IDs and/or player addresses.
  *
  * @example

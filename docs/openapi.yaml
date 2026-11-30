@@ -1,12 +1,12 @@
 openapi: 3.0.3
 
 info:
-  title: Checkmate-Escrow API
+  title: StakeMate API
   version: 1.0.0
   description: |
     ## Overview
 
-    Checkmate-Escrow is a trustless chess wagering platform built on Stellar Soroban smart contracts.
+    StakeMate is a trustless chess wagering platform built on Stellar Soroban smart contracts.
     This specification covers three layers of the stack:
 
     1. **Escrow Contract** – Soroban smart contract functions (invoked via Stellar RPC / `stellar contract invoke`).
@@ -48,7 +48,7 @@ info:
     | `Paused`        | Match paused by a player                                  |
 
   contact:
-    name: Checkmate-Escrow Contributors
+    name: StakeMate Contributors
     url: https://github.com/checkmate-escrow
   license:
     name: MIT
@@ -59,9 +59,9 @@ servers:
     description: Oracle Service (local dev)
   - url: http://localhost:8080
     description: Event Indexer (local dev)
-  - url: https://oracle.checkmate-escrow.example.com
+  - url: https://oracle.stakemate.example.com
     description: Oracle Service (testnet)
-  - url: https://indexer.checkmate-escrow.example.com
+  - url: https://indexer.stakemate.example.com
     description: Event Indexer (testnet)
 
 tags:

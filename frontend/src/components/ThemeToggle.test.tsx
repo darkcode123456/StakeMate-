@@ -42,7 +42,7 @@ describe('ThemeToggle', () => {
   test('persists the chosen theme in localStorage', () => {
     render(<ThemeToggle />);
     fireEvent.click(screen.getByRole('button'));
-    expect(window.localStorage.getItem('checkmate-escrow-theme')).toMatch(/^(light|dark)$/);
+    expect(window.localStorage.getItem('stakemate-theme')).toMatch(/^(light|dark)$/);
   });
 
   test('dark theme body text meets WCAG AA contrast against background', () => {

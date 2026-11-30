@@ -70,9 +70,6 @@ export function CreateMatchForm({ onSubmit }: CreateMatchFormProps) {
     (ev: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
       setForm(f => ({ ...f, [field]: ev.target.value }));
 
-  const setGameId = (ev: React.ChangeEvent<HTMLInputElement>) =>
-    setForm(f => ({ ...f, gameId: ev.target.value.trim() }));
-
   return (
     <form onSubmit={handleSubmit} noValidate>
       <div>

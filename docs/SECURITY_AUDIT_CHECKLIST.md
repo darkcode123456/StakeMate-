@@ -1,7 +1,7 @@
 # Security Audit Checklist
 
 ## Overview
-This document serves as a formal audit checklist for the Checkmate-Escrow smart contract, ensuring comprehensive security review and test coverage for all critical functions and edge cases.
+This document serves as a formal audit checklist for the StakeMate smart contract, ensuring comprehensive security review and test coverage for all critical functions and edge cases.
 
 ## Authorization & Access Control
 

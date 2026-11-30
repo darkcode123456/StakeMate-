@@ -1,6 +1,6 @@
 # Match Lifecycle State Machine
 
-This document describes every state, transition, guard condition, error path, and timing window in the Checkmate-Escrow match lifecycle.
+This document describes every state, transition, guard condition, error path, and timing window in the StakeMate match lifecycle.
 
 ## ASCII Diagram
 

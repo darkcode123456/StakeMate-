@@ -28,19 +28,9 @@ export interface AdminState {
   error: string | null;
 }
 
-function decodeXdrBuffer(xdrBase64: string): Uint8Array {
-  const binaryStr = atob(xdrBase64);
-  const bytes = new Uint8Array(binaryStr.length);
-  for (let i = 0; i < binaryStr.length; i++) {
-    bytes[i] = binaryStr.charCodeAt(i);
-  }
-  return bytes;
-}
-
 export function decodeAddress(scValXdr: string): string {
   try {
-    const buffer = decodeXdrBuffer(scValXdr);
-    const val = xdr.ScVal.fromXDR(buffer);
+    const val = xdr.ScVal.fromXDR(scValXdr, 'base64');
     // Check if this is an address by examining the switch type
     if (val.switch().name === 'scvAddress') {
       const addr = val.address();
@@ -56,8 +46,7 @@ export function decodeAddress(scValXdr: string): string {
 
 export function decodeBoolean(scValXdr: string): boolean {
   try {
-    const buffer = decodeXdrBuffer(scValXdr);
-    const val = xdr.ScVal.fromXDR(buffer);
+    const val = xdr.ScVal.fromXDR(scValXdr, 'base64');
     // Check if this is a boolean by examining the switch type
     if (val.switch().name === 'scvBool') {
       return val.b()?.valueOf() ?? false;
@@ -181,8 +170,7 @@ export function decodeProtocolConfig(xdrBase64: string): ProtocolConfigForm {
     minimumStake: null,
   };
   try {
-    const buffer = decodeXdrBuffer(xdrBase64);
-    const val = xdr.ScVal.fromXDR(buffer);
+    const val = xdr.ScVal.fromXDR(xdrBase64, 'base64');
     if (val.switch().name !== 'scvMap') return empty;
     const entries = val.map() ?? [];
     const result = { ...empty };

@@ -53,7 +53,7 @@ while IFS= read -r file; do
     # Try HEAD first; fall back to GET for servers that reject HEAD
     http_code=$(curl --silent --head --max-time "$TIMEOUT" \
       --retry "$RETRIES" --retry-delay 2 \
-      --user-agent "Checkmate-Escrow-CI-LinkChecker/1.0" \
+      --user-agent "StakeMate-CI-LinkChecker/1.0" \
       --write-out "%{http_code}" --output /dev/null \
       "$url" 2>/dev/null || echo "000")
 
@@ -61,7 +61,7 @@ while IFS= read -r file; do
       # 405 = HEAD not allowed; retry with GET
       http_code=$(curl --silent --max-time "$TIMEOUT" \
         --retry "$RETRIES" --retry-delay 2 \
-        --user-agent "Checkmate-Escrow-CI-LinkChecker/1.0" \
+        --user-agent "StakeMate-CI-LinkChecker/1.0" \
         --write-out "%{http_code}" --output /dev/null \
         "$url" 2>/dev/null || echo "000")
     fi

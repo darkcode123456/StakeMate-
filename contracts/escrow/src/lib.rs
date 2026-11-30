@@ -6,7 +6,7 @@
 #[cfg(test)]
 extern crate std;
 
-/// Escrow Contract for Checkmate — trustless chess wagering on Stellar.
+/// Escrow Contract for StakeMate — trustless chess wagering on Stellar.
 ///
 /// For a comprehensive reference of all error codes (their numeric values, causes, and recovery
 /// actions), see [`Error Codes Reference`](../../docs/error-codes.md).

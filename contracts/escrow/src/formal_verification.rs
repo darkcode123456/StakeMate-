@@ -1,7 +1,7 @@
-/// Formal Verification Module for Checkmate-Escrow Contract
+/// Formal Verification Module for StakeMate Contract
 ///
 /// This module provides comprehensive model-checking and exhaustive state-space exploration
-/// for the Checkmate-Escrow smart contract, covering:
+/// for the StakeMate smart contract, covering:
 /// - All valid state transitions (8 documented)
 /// - All safety invariants (20 total)
 /// - Known vulnerabilities with targeted probes

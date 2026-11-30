@@ -1,0 +1,51 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MatchDetailSkeleton > matches snapshot 1`] = `
+<div>
+  <div
+    aria-label="Loading match details"
+    aria-live="polite"
+    class="match-detail-skeleton"
+    role="status"
+  >
+    <div
+      class="skeleton-line skeleton-title"
+    />
+    <div
+      class="skeleton-row"
+    >
+      <div
+        class="skeleton-avatar"
+      />
+      <div
+        class="skeleton-line skeleton-short"
+      />
+      <span
+        class="skeleton-vs"
+      >
+        vs
+      </span>
+      <div
+        class="skeleton-avatar"
+      />
+      <div
+        class="skeleton-line skeleton-short"
+      />
+    </div>
+    <div
+      class="skeleton-line skeleton-medium"
+    />
+    <div
+      class="skeleton-line skeleton-medium"
+    />
+    <div
+      class="skeleton-line skeleton-short"
+    />
+    <span
+      class="sr-only"
+    >
+      Loading match details…
+    </span>
+  </div>
+</div>
+`;

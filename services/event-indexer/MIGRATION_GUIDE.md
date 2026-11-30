@@ -245,7 +245,7 @@ If issues arise during any phase:
 - **After Step 3 (committed):** Use backup restore:
   ```bash
   # Restore from backup taken before migration
-  pg_restore --dbname=checkmate-escrow /path/to/backup.sql
+  pg_restore --dbname=stakemate /path/to/backup.sql
   ```
 
 ### After Phase 3 (Post-Rollback)

@@ -1,6 +1,6 @@
 # Glossary
 
-A single reference for the terms used across Checkmate-Escrow's contracts, services, and documentation. New contributors can start here, then follow the links into the deeper guides.
+A single reference for the terms used across StakeMate's contracts, services, and documentation. New contributors can start here, then follow the links into the deeper guides.
 
 Terms are listed alphabetically. Where a term maps directly to something in the code, the relevant contract function, struct field, or error is named so you can find it quickly.
 
@@ -36,7 +36,7 @@ A match outcome (the `Draw` variant of the `Winner` enum) where neither player w
 
 A collateral amount that a player must deposit when opening a dispute against a [PendingResult](#pendingresult). The bond is expressed as basis points of the match [stake](#stake) (default: 100 bp = 1 %). It is held in escrow while the dispute is under review and either refunded to the disputer (if the dispute is overturned, i.e. the oracle's result is overruled) or forfeited to the treasury (if the dispute is upheld, i.e. the oracle's result is confirmed). The bond mechanism deters frivolous disputes without blocking legitimate challenges. The global default is set via `DisputeBondBasisPoints` in contract storage; per-tier overrides are configured via `ProtocolConfig::dispute_bond_tier_schedule`. See `DisputeBondTier` in `contracts/escrow/src/types.rs` and `contracts/escrow/src/tests/dispute.rs`.
 
-A general blockchain term for a defined period or checkpoint used to group activity or coordinate state changes. Stellar itself does not expose a Checkmate-specific "epoch"; the network measures the passage of time in [ledgers](#ledger), and Checkmate-Escrow's time-based rules (such as match expiry and storage TTL) are expressed in ledger sequence numbers rather than epochs.
+A general blockchain term for a defined period or checkpoint used to group activity or coordinate state changes. Stellar itself does not expose a StakeMate-specific "epoch"; the network measures the passage of time in [ledgers](#ledger), and StakeMate's time-based rules (such as match expiry and storage TTL) are expressed in ledger sequence numbers rather than epochs.
 
 ## Escrow
 
@@ -48,7 +48,7 @@ A single entry in the admin-configured dynamic fee schedule. Each `FeeTier` spec
 
 ## Freighter
 
-A browser-extension wallet for Stellar. Users connect Freighter to the Checkmate-Escrow frontend to sign transactions such as creating a match or depositing a stake. See [wallet-integration.md](wallet-integration.md); the integration lives in `frontend/src/wallets/freighter`.
+A browser-extension wallet for Stellar. Users connect Freighter to the StakeMate frontend to sign transactions such as creating a match or depositing a stake. See [wallet-integration.md](wallet-integration.md); the integration lives in `frontend/src/wallets/freighter`.
 
 ## game_id
 
@@ -56,7 +56,7 @@ The identifier that links an on-chain [match](#match) to a specific chess game o
 
 ## Ledger
 
-Stellar's unit of finalized state — a batch of transactions closed by the network, roughly every few seconds, identified by an increasing sequence number. Checkmate-Escrow records ledger sequence numbers to mark when matches are created, completed, or cancelled (`completed_ledger`), and to enforce time-based rules such as expiry and storage TTL (time-to-live, also measured in ledgers).
+Stellar's unit of finalized state — a batch of transactions closed by the network, roughly every few seconds, identified by an increasing sequence number. StakeMate records ledger sequence numbers to mark when matches are created, completed, or cancelled (`completed_ledger`), and to enforce time-based rules such as expiry and storage TTL (time-to-live, also measured in ledgers).
 
 ## Match
 
@@ -94,7 +94,7 @@ The total amount held in escrow for an [Active](#active) match: `2 × stake`, i.
 
 A progression tier assigned to a player based on their number of completed matches. There are four tiers — `Bronze`, `Silver`, `Gold`, and `Platinum` — each of which unlocks a higher allowed [stake](#stake) range. A new player starts at `Bronze` (1–100 token units) and advances to `Silver` after 3 completed matches, `Gold` after 6, and `Platinum` after 10, with `Platinum` having no upper stake bound. The tier system prevents new accounts from immediately wagering large amounts, reducing economic risk while the player's track record is established. Tier enforcement is applied in `create_match` and the tier thresholds are defined as constants in `contracts/escrow/src/lib.rs`. See `PlayerTier` in `contracts/escrow/src/types.rs` and `contracts/escrow/src/tests/tier.rs`.
 
-Stellar's smart contract platform. Contracts are written in Rust, compiled to WebAssembly (WASM), and deployed to the Stellar network. Checkmate-Escrow's escrow and oracle contracts are Soroban contracts (see `contracts/`).
+Stellar's smart contract platform. Contracts are written in Rust, compiled to WebAssembly (WASM), and deployed to the Stellar network. StakeMate's escrow and oracle contracts are Soroban contracts (see `contracts/`).
 
 ## Stake
 

@@ -1,6 +1,6 @@
 # Mainnet Deployment Checklist
 
-This checklist must be completed in full — and signed off by the responsible parties — before any Checkmate-Escrow deployment goes live on Stellar mainnet. Work through each section sequentially. Do not skip items; mark them `[N/A]` with a justification note if genuinely not applicable.
+This checklist must be completed in full — and signed off by the responsible parties — before any StakeMate deployment goes live on Stellar mainnet. Work through each section sequentially. Do not skip items; mark them `[N/A]` with a justification note if genuinely not applicable.
 
 > **How to use this checklist**
 > 1. Copy this file to a private deployment log (e.g. a confidential issue, Notion page, or internal wiki).
@@ -307,7 +307,7 @@ If the contract code itself has a critical vulnerability:
 When an incident requires user communication:
 
 ```
-[CHECKMATE-ESCROW NOTICE — {DATE}]
+[StakeMate NOTICE — {DATE}]
 
 We have identified an issue affecting [component]. 
 The escrow contract has been [paused / oracle rotated].

@@ -1,4 +1,4 @@
-//! Kani Model-Checking Harness for Checkmate-Escrow Escrow Contract
+//! Kani Model-Checking Harness for StakeMate Escrow Contract
 //!
 //! This harness exhaustively verifies critical safety invariants using symbolic execution.
 //! It covers all state transitions, field mutations, and known vulnerability scenarios.

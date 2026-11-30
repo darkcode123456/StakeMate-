@@ -67,7 +67,7 @@
       {
         "datasource": "${DS_PROMETHEUS}",
         "enable": true,
-        "expr": "checkmate_contract_paused == 1",
+        "expr": "stakemate_contract_paused == 1",
         "hide": false,
         "iconColor": "red",
         "name": "Contract Paused",
@@ -76,7 +76,7 @@
       }
     ]
   },
-  "description": "Checkmate-Escrow contract health monitoring: match volume, TVL, error rates, and operational alerts.",
+  "description": "StakeMate contract health monitoring: match volume, TVL, error rates, and operational alerts.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -126,7 +126,7 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_contract_paused",
+          "expr": "stakemate_contract_paused",
           "legendFormat": "Paused",
           "refId": "A"
         }
@@ -162,7 +162,7 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_tvl_stroops / 1e7",
+          "expr": "stakemate_tvl_stroops / 1e7",
           "legendFormat": "TVL (XLM)",
           "refId": "A"
         }
@@ -197,7 +197,7 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_matches_total",
+          "expr": "stakemate_matches_total",
           "legendFormat": "Total Matches",
           "refId": "A"
         }
@@ -234,7 +234,7 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_matches_active",
+          "expr": "stakemate_matches_active",
           "legendFormat": "Active",
           "refId": "A"
         }
@@ -272,7 +272,7 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_operations_failed_total[5m]) / (rate(checkmate_operations_total[5m]) + 1e-10)",
+          "expr": "rate(stakemate_operations_failed_total[5m]) / (rate(stakemate_operations_total[5m]) + 1e-10)",
           "legendFormat": "Error Rate",
           "refId": "A"
         }
@@ -325,19 +325,19 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_matches_created_total[5m])",
+          "expr": "rate(stakemate_matches_created_total[5m])",
           "legendFormat": "Created/sec",
           "refId": "A"
         },
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_matches_completed_total[5m])",
+          "expr": "rate(stakemate_matches_completed_total[5m])",
           "legendFormat": "Completed/sec",
           "refId": "B"
         },
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_matches_cancelled_total[5m])",
+          "expr": "rate(stakemate_matches_cancelled_total[5m])",
           "legendFormat": "Cancelled/sec",
           "refId": "C"
         }
@@ -369,25 +369,25 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_matches_pending",
+          "expr": "stakemate_matches_pending",
           "legendFormat": "Pending",
           "refId": "A"
         },
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_matches_active",
+          "expr": "stakemate_matches_active",
           "legendFormat": "Active",
           "refId": "B"
         },
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_matches_completed_total",
+          "expr": "stakemate_matches_completed_total",
           "legendFormat": "Completed (cumulative)",
           "refId": "C"
         },
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_matches_cancelled_total",
+          "expr": "stakemate_matches_cancelled_total",
           "legendFormat": "Cancelled (cumulative)",
           "refId": "D"
         }
@@ -427,7 +427,7 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "checkmate_tvl_stroops / 1e7",
+          "expr": "stakemate_tvl_stroops / 1e7",
           "legendFormat": "TVL (XLM)",
           "refId": "A"
         }
@@ -460,13 +460,13 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_payouts_total_stroops[5m]) / 1e7",
+          "expr": "rate(stakemate_payouts_total_stroops[5m]) / 1e7",
           "legendFormat": "Payouts XLM/sec",
           "refId": "A"
         },
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_refunds_total_stroops[5m]) / 1e7",
+          "expr": "rate(stakemate_refunds_total_stroops[5m]) / 1e7",
           "legendFormat": "Refunds XLM/sec",
           "refId": "B"
         }
@@ -505,7 +505,7 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "increase(checkmate_operations_failed_total{operation=~\".+\"}[5m])",
+          "expr": "increase(stakemate_operations_failed_total{operation=~\".+\"}[5m])",
           "legendFormat": "{{ operation }}",
           "refId": "A"
         }
@@ -546,7 +546,7 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_operations_failed_total[5m]) / (rate(checkmate_operations_total[5m]) + 1e-10)",
+          "expr": "rate(stakemate_operations_failed_total[5m]) / (rate(stakemate_operations_total[5m]) + 1e-10)",
           "legendFormat": "Error Rate",
           "refId": "A"
         }
@@ -586,13 +586,13 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_oracle_submissions_total[5m])",
+          "expr": "rate(stakemate_oracle_submissions_total[5m])",
           "legendFormat": "Submissions/sec",
           "refId": "A"
         },
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "rate(checkmate_oracle_submission_errors_total[5m])",
+          "expr": "rate(stakemate_oracle_submission_errors_total[5m])",
           "legendFormat": "Submission Errors/sec",
           "refId": "B"
         }
@@ -625,13 +625,13 @@
       "targets": [
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "histogram_quantile(0.5, rate(checkmate_oracle_api_duration_seconds_bucket[5m])) * 1000",
+          "expr": "histogram_quantile(0.5, rate(stakemate_oracle_api_duration_seconds_bucket[5m])) * 1000",
           "legendFormat": "p50",
           "refId": "A"
         },
         {
           "datasource": "${DS_PROMETHEUS}",
-          "expr": "histogram_quantile(0.95, rate(checkmate_oracle_api_duration_seconds_bucket[5m])) * 1000",
+          "expr": "histogram_quantile(0.95, rate(stakemate_oracle_api_duration_seconds_bucket[5m])) * 1000",
           "legendFormat": "p95",
           "refId": "B"
         }
@@ -721,7 +721,7 @@
   "refresh": "30s",
   "schemaVersion": 38,
   "style": "dark",
-  "tags": ["checkmate", "escrow", "contract", "stellar"],
+  "tags": ["stakemate", "escrow", "contract", "stellar"],
   "templating": {
     "list": [
       {
@@ -741,7 +741,7 @@
   "time": { "from": "now-3h", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "Checkmate-Escrow — Contract Health",
-  "uid": "checkmate-escrow-health",
+  "title": "StakeMate — Contract Health",
+  "uid": "stakemate-health",
   "version": 1
 }

@@ -41,7 +41,7 @@ Critical vulnerabilities that put mainnet funds at direct risk may be handled on
 
 ## Bug Bounty Program
 
-Checkmate-Escrow operates a community bug bounty for responsible disclosures. Rewards are paid in XLM on the Stellar mainnet.
+StakeMate operates a community bug bounty for responsible disclosures. Rewards are paid in XLM on the Stellar mainnet.
 
 ### Reward Tiers
 
@@ -103,7 +103,7 @@ We recognise that security researchers may need to test systems to discover vuln
 - **Do not** test against production environments or real user funds
 - Comply with the terms of this policy
 
-…you will not face legal action from Checkmate-Escrow or its maintainers for responsible disclosure.
+…you will not face legal action from StakeMate or its maintainers for responsible disclosure.
 
 ## Scope
 

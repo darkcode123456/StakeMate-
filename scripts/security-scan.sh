@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scripts/security-scan.sh — Local security scanning for Checkmate-Escrow
+# scripts/security-scan.sh — Local security scanning for StakeMate
 #
 # Usage:
 #   bash scripts/security-scan.sh [--report]

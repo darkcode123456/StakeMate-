@@ -9,9 +9,12 @@ export class InvalidLichessTokenError extends Error {
 const LICHESS_API_BASE = import.meta.env.VITE_LICHESS_API_URL ?? 'https://lichess.org';
 
 export class LichessHttpError extends Error {
-  constructor(readonly status: number, statusText: string) {
+  readonly status: number;
+
+  constructor(status: number, statusText: string) {
     super(`Failed to fetch Lichess games: ${statusText || status}`);
     this.name = 'LichessHttpError';
+    this.status = status;
   }
 }
 

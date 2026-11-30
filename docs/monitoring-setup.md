@@ -1,6 +1,6 @@
 # Monitoring Setup Guide
 
-This guide explains how to set up the Checkmate-Escrow monitoring stack: Prometheus metrics export, Grafana dashboards, and alerting rules.
+This guide explains how to set up the StakeMate monitoring stack: Prometheus metrics export, Grafana dashboards, and alerting rules.
 
 ---
 
@@ -19,7 +19,7 @@ This guide explains how to set up the Checkmate-Escrow monitoring stack: Prometh
 
 ## Overview
 
-The Checkmate-Escrow monitoring stack consists of three layers:
+The StakeMate monitoring stack consists of three layers:
 
 ```
 Oracle Service / Event Indexer
@@ -49,29 +49,29 @@ The oracle service and event indexer export the following Prometheus metrics. Ad
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `checkmate_contract_paused` | Gauge | `1` when the escrow contract is paused, `0` otherwise |
-| `checkmate_matches_total` | Counter | Total matches created since service start |
-| `checkmate_matches_pending` | Gauge | Current count of matches in `Pending` state |
-| `checkmate_matches_active` | Gauge | Current count of matches in `Active` state |
-| `checkmate_matches_created_total` | Counter | Cumulative matches created |
-| `checkmate_matches_completed_total` | Counter | Cumulative matches completed (winner paid out) |
-| `checkmate_matches_cancelled_total` | Counter | Cumulative matches cancelled or expired |
+| `stakemate_contract_paused` | Gauge | `1` when the escrow contract is paused, `0` otherwise |
+| `stakemate_matches_total` | Counter | Total matches created since service start |
+| `stakemate_matches_pending` | Gauge | Current count of matches in `Pending` state |
+| `stakemate_matches_active` | Gauge | Current count of matches in `Active` state |
+| `stakemate_matches_created_total` | Counter | Cumulative matches created |
+| `stakemate_matches_completed_total` | Counter | Cumulative matches completed (winner paid out) |
+| `stakemate_matches_cancelled_total` | Counter | Cumulative matches cancelled or expired |
 
 ### Fund Safety
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `checkmate_tvl_stroops` | Gauge | Total Value Locked in escrow (stroops; divide by 1e7 for XLM) |
-| `checkmate_payouts_total_stroops` | Counter | Cumulative winner payouts (stroops) |
-| `checkmate_refunds_total_stroops` | Counter | Cumulative draw/cancel refunds (stroops) |
-| `checkmate_largest_active_stake_stroops` | Gauge | Largest single active match stake (stroops) |
+| `stakemate_tvl_stroops` | Gauge | Total Value Locked in escrow (stroops; divide by 1e7 for XLM) |
+| `stakemate_payouts_total_stroops` | Counter | Cumulative winner payouts (stroops) |
+| `stakemate_refunds_total_stroops` | Counter | Cumulative draw/cancel refunds (stroops) |
+| `stakemate_largest_active_stake_stroops` | Gauge | Largest single active match stake (stroops) |
 
 ### Operations & Errors
 
 | Metric | Type | Labels | Description |
 |--------|------|--------|-------------|
-| `checkmate_operations_total` | Counter | `operation` | Total contract operations attempted |
-| `checkmate_operations_failed_total` | Counter | `operation`, `error_code` | Failed contract operations |
+| `stakemate_operations_total` | Counter | `operation` | Total contract operations attempted |
+| `stakemate_operations_failed_total` | Counter | `operation`, `error_code` | Failed contract operations |
 
 Example `operation` label values: `create_match`, `deposit`, `submit_result`, `cancel_match`, `expire_match`.
 
@@ -79,11 +79,11 @@ Example `operation` label values: `create_match`, `deposit`, `submit_result`, `c
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `checkmate_oracle_submissions_total` | Counter | Total result submissions to the contract |
-| `checkmate_oracle_submission_errors_total` | Counter | Failed result submissions |
-| `checkmate_oracle_rotations_total` | Counter | Number of oracle address rotations |
-| `checkmate_oracle_api_duration_seconds` | Histogram | Latency of Lichess/Chess.com API calls |
-| `checkmate_stellar_rpc_health` | Gauge | `1` if Stellar RPC is reachable, `0` otherwise |
+| `stakemate_oracle_submissions_total` | Counter | Total result submissions to the contract |
+| `stakemate_oracle_submission_errors_total` | Counter | Failed result submissions |
+| `stakemate_oracle_rotations_total` | Counter | Number of oracle address rotations |
+| `stakemate_oracle_api_duration_seconds` | Histogram | Latency of Lichess/Chess.com API calls |
+| `stakemate_stellar_rpc_health` | Gauge | `1` if Stellar RPC is reachable, `0` otherwise |
 | `oracle_slash_total` | Counter | Cumulative oracle slash events (incremented on each `oracle/slash` contract event) |
 
 ### Event Indexer
@@ -101,16 +101,16 @@ The event indexer watches Soroban contract events and increments the counters ab
 
 | Contract Event | Metric Updated |
 |---------------|----------------|
-| `match/created` | `checkmate_matches_created_total++`, `checkmate_matches_pending++` |
-| `match/completed` | `checkmate_matches_completed_total++`, `checkmate_matches_active--` |
-| `match/cancelled` | `checkmate_matches_cancelled_total++` |
-| `match/expired` | `checkmate_matches_cancelled_total++` |
-| `admin/paused` | `checkmate_contract_paused = 1` |
-| `admin/unpaused` | `checkmate_contract_paused = 0` |
-| `admin/oracle_up` | `checkmate_oracle_rotations_total++` |
-| `escrow/deposit` | `checkmate_tvl_stroops += stake` |
-| `escrow/payout` | `checkmate_tvl_stroops -= payout`, `checkmate_payouts_total_stroops += payout` |
-| `escrow/refund` | `checkmate_tvl_stroops -= refund`, `checkmate_refunds_total_stroops += refund` |
+| `match/created` | `stakemate_matches_created_total++`, `stakemate_matches_pending++` |
+| `match/completed` | `stakemate_matches_completed_total++`, `stakemate_matches_active--` |
+| `match/cancelled` | `stakemate_matches_cancelled_total++` |
+| `match/expired` | `stakemate_matches_cancelled_total++` |
+| `admin/paused` | `stakemate_contract_paused = 1` |
+| `admin/unpaused` | `stakemate_contract_paused = 0` |
+| `admin/oracle_up` | `stakemate_oracle_rotations_total++` |
+| `escrow/deposit` | `stakemate_tvl_stroops += stake` |
+| `escrow/payout` | `stakemate_tvl_stroops -= payout`, `stakemate_payouts_total_stroops += payout` |
+| `escrow/refund` | `stakemate_tvl_stroops -= refund`, `stakemate_refunds_total_stroops += refund` |
 | `oracle/slash` | `oracle_slash_total++` |
 
 > The event indexer derives these metrics from the event stream rather than direct contract queries, so they remain accurate even if the RPC node is temporarily unavailable — metrics are backfilled when the indexer catches up.
@@ -126,13 +126,13 @@ Merge the provided config into your `prometheus.yml`:
 ```yaml
 # monitoring/prometheus/prometheus.yml
 scrape_configs:
-  - job_name: "checkmate-oracle"
+  - job_name: "stakemate-oracle"
     static_configs:
       - targets: ["oracle-service:8000"]
     metrics_path: /metrics
     scrape_interval: 15s
 
-  - job_name: "checkmate-event-indexer"
+  - job_name: "stakemate-event-indexer"
     static_configs:
       - targets:
           - "event-indexer-1:8080"
@@ -148,14 +148,14 @@ A ready-to-use config lives at [`monitoring/prometheus/prometheus.yml`](../monit
 Copy the rules file to your Prometheus rules directory:
 
 ```bash
-cp monitoring/prometheus/alerts.yml /etc/prometheus/rules/checkmate_alerts.yml
+cp monitoring/prometheus/alerts.yml /etc/prometheus/rules/stakemate_alerts.yml
 ```
 
 Add to `prometheus.yml`:
 
 ```yaml
 rule_files:
-  - "rules/checkmate_alerts.yml"
+  - "rules/stakemate_alerts.yml"
 ```
 
 Then reload Prometheus:
@@ -177,9 +177,9 @@ curl -X POST http://localhost:9090/-/reload
 3. On the import options screen, choose the **Prometheus** datasource for the
    `DS_PROMETHEUS` input. The dashboard uses this input for its panels and
    annotations.
-4. Choose the **Checkmate** folder (or another folder) if prompted, then click
+4. Choose the **StakeMate** folder (or another folder) if prompted, then click
    **Import**.
-5. Open **Dashboards** and select **Checkmate-Escrow — Contract Health** to
+5. Open **Dashboards** and select **StakeMate — Contract Health** to
    confirm the panels load. If they show no data, verify that Prometheus is
    scraping the services and that the datasource selected above can query it.
 
@@ -196,14 +196,14 @@ UI.
 cp monitoring/grafana/provisioning/datasources/prometheus.yml \
    /etc/grafana/provisioning/datasources/
 
-cp monitoring/grafana/provisioning/dashboards/checkmate.yml \
+cp monitoring/grafana/provisioning/dashboards/stakemate.yml \
    /etc/grafana/provisioning/dashboards/
 
 cp monitoring/grafana/dashboards/contract-health.json \
    /var/lib/grafana/dashboards/
 ```
 
-2. Restart Grafana. The **Checkmate-Escrow — Contract Health** dashboard will appear under the **Checkmate** folder.
+2. Restart Grafana. The **StakeMate — Contract Health** dashboard will appear under the **StakeMate** folder.
 
 ### Dashboard Panels
 
@@ -238,7 +238,7 @@ All alerts are defined in [`monitoring/prometheus/alerts.yml`](../monitoring/pro
 | Alert | Condition | Action |
 |-------|-----------|--------|
 | `HighContractErrorRate` | Error rate > 5% for 2 min | Investigate contract transactions; consider pausing |
-| `ContractPaused` | `checkmate_contract_paused == 1` | Verify admin action; check for emergency |
+| `ContractPaused` | `stakemate_contract_paused == 1` | Verify admin action; check for emergency |
 | `ContractPausedExtended` | Paused > 30 min | Escalate; active matches are stalled |
 | `TVLDroppedToZero` | TVL == 0 with active matches | Potential drain — investigate immediately |
 | `OracleServiceDown` | Prometheus cannot scrape oracle | Restart oracle service; check infra |
@@ -303,7 +303,7 @@ receivers:
   - name: slack-warnings
     slack_configs:
       - api_url: "<YOUR_SLACK_WEBHOOK>"
-        channel: "#checkmate-alerts"
+        channel: "#stakemate-alerts"
 ```
 
 ---
@@ -322,7 +322,7 @@ services:
       - "9090:9090"
     volumes:
       - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./monitoring/prometheus/alerts.yml:/etc/prometheus/rules/checkmate_alerts.yml:ro
+      - ./monitoring/prometheus/alerts.yml:/etc/prometheus/rules/stakemate_alerts.yml:ro
       - prometheus-data:/prometheus
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
@@ -384,16 +384,16 @@ For production, consider these additional steps:
 
 - Confirm the oracle service is running and the `/metrics` endpoint responds:
   ```bash
-  curl http://localhost:8000/metrics | grep checkmate_
+  curl http://localhost:8000/metrics | grep stakemate_
   ```
-- Check Prometheus targets at http://localhost:9090/targets — look for `UP` status on `checkmate-oracle`.
+- Check Prometheus targets at http://localhost:9090/targets — look for `UP` status on `stakemate-oracle`.
 - Verify network connectivity between Prometheus and the oracle service (container name resolution in Docker).
 
 ### Dashboard shows "No data"
 
 - Confirm the correct Prometheus datasource is selected in the dashboard variables.
 - Check that the time range includes periods when the oracle was running.
-- Use Explore mode in Grafana to run `checkmate_matches_total` directly to verify data exists.
+- Use Explore mode in Grafana to run `stakemate_matches_total` directly to verify data exists.
 
 ### Alerts not firing
 

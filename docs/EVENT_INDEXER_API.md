@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Event Indexer Service is a lightweight backend service that indexes Soroban contract events from the Checkmate Escrow contract. It provides fast, filtered queries for match history and event data with sub-100ms latency.
+The Event Indexer Service is a lightweight backend service that indexes Soroban contract events from the StakeMate contract. It provides fast, filtered queries for match history and event data with sub-100ms latency.
 
 ## Features
 

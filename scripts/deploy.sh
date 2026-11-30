@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checkmate-Escrow unified deployment script — testnet and mainnet
+# StakeMate unified deployment script — testnet and mainnet
 set -euo pipefail
 
 # ── Usage ─────────────────────────────────────────────────────────────────────
@@ -229,7 +229,7 @@ TIMESTAMP=$(date -u +"%Y%m%dT%H%M%SZ")
 REPORT_FILE="$REPORT_DIR/deployment-${NETWORK}-${TIMESTAMP}.txt"
 
 cat > "$REPORT_FILE" <<EOF
-Checkmate-Escrow Deployment Report
+StakeMate Deployment Report
 ===================================
 Timestamp:        $TIMESTAMP
 Network:          $NETWORK

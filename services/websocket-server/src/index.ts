@@ -1,5 +1,5 @@
 /**
- * Checkmate-Escrow WebSocket Server — Entry Point
+ * StakeMate WebSocket Server — Entry Point
  *
  * Reads config from environment, starts the WebSocket server, and kicks off
  * the event poller which feeds broadcasted events to subscribed clients.
@@ -27,7 +27,7 @@ logger.info(
     pollIntervalMs: config.pollIntervalMs,
     heartbeatIntervalMs: config.heartbeatIntervalMs,
   },
-  'Checkmate WebSocket server started',
+  'StakeMate WebSocket server started',
 );
 
 // ─── Graceful shutdown ────────────────────────────────────────────────────

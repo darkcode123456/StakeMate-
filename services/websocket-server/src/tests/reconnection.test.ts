@@ -37,6 +37,10 @@ function buildConfig(wsPort: number, indexerPort: number): ServerConfig {
     rateLimitMaxSubscribes: 100,
     rateLimitWindowMs: 60_000,
     maxSubscriptionsPerClient: 50,
+    maxPayloadBytes: 16_384,
+    allowedOrigins: ['*'],
+    maxConnectionsPerIp: 100,
+    trustXForwardedFor: false,
     logLevel: 'warn',
   };
 }
@@ -152,7 +156,7 @@ describe('WebSocket reconnection handling', () => {
   let manager: ConnectionManager;
   let poller: EventPoller;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     wsPort = allocPort();
     indexerPort = allocPort();
 

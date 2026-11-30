@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Doc-code conformance checker for Checkmate-Escrow.
+"""Doc-code conformance checker for StakeMate.
 
 Derives verifiable facts from `contracts/escrow/src/{lib,types}.rs` and
 `contracts/oracle/src/lib.rs`, then diffs them against claims embedded in

@@ -45,7 +45,7 @@ export class ConnectionManager {
       maxPayload: config.maxPayloadBytes,
       // Limit back-pressure: each socket gets its own send queue
       perMessageDeflate: false,
-      verifyClient: (info) => this.verifyClient(info),
+      verifyClient: this.verifyClient.bind(this),
     });
   }
 

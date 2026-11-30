@@ -1,4 +1,4 @@
-//! E2E test harness for the Checkmate Escrow + Oracle contracts.
+//! E2E test harness for the StakeMate + Oracle contracts.
 //!
 //! Unlike the unit tests in `contracts/*` (which register the contracts
 //! natively, compiled into the test binary), these tests deploy the *release

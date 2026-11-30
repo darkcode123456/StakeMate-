@@ -95,7 +95,7 @@ Soroban storage records are not permanent forever. Each persistent write has a T
 - When updating an index or match entry, write the same key again to refresh its TTL.
 - For active match indices, refresh TTL on every state transition to prevent accidental expiration.
 
-### Recommended TTL model for Checkmate-Escrow
+### Recommended TTL model for StakeMate
 
 - Treat `Match` records as persistent but bounded by a retention window.
 - Treat `PlayerMatches` and `ActiveMatches` as indexes that are refreshed as state changes.

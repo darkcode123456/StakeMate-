@@ -1,6 +1,6 @@
 # Contract Upgrade Safety Guide
 
-This document explains how to safely upgrade the Checkmate-Escrow smart
+This document explains how to safely upgrade the StakeMate smart
 contract, what the automated tests cover, and what to check manually before
 and after each upgrade.
 

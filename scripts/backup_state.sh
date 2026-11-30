@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# backup_state.sh — Export all Checkmate-Escrow contract state to JSON
+# backup_state.sh — Export all StakeMate contract state to JSON
 #
 # Reads every public state key from the escrow contract (matches, balances,
 # config) using the Stellar CLI and writes a timestamped JSON snapshot that
@@ -18,7 +18,7 @@
 # Optional env vars:
 #   DEPLOYER_KEYPAIR  — Stellar keypair name for CLI calls (default: deployer)
 #   S3_BUCKET         — if set, the finished snapshot is uploaded here via
-#                       `aws s3 cp`.  Example: s3://my-bucket/checkmate-backups
+#                       `aws s3 cp`.  Example: s3://my-bucket/stakemate-backups
 #   BACKUP_RETENTION_DAYS — local backups older than this many days are
 #                            pruned (default: 30)
 
@@ -50,7 +50,7 @@ TIMESTAMP=$(date -u +"%Y%m%dT%H%M%SZ")
 SNAPSHOT_FILE="${OUTPUT_DIR}/escrow-snapshot-${NETWORK}-${TIMESTAMP}.json"
 PARTIAL_FILE="${SNAPSHOT_FILE}.partial"
 
-echo "🗄️  Checkmate-Escrow State Backup"
+echo "🗄️  StakeMate State Backup"
 echo "   Network:  $NETWORK"
 echo "   Contract: $CONTRACT_ESCROW"
 echo "   Output:   $SNAPSHOT_FILE"

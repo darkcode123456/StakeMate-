@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Checkmate-Escrow Testnet Deployment Script
+# StakeMate Testnet Deployment Script
 # Deploys and initializes both Oracle and Escrow contracts to Stellar testnet
 
-echo "🚀 Starting Checkmate-Escrow testnet deployment..."
+echo "🚀 Starting StakeMate testnet deployment..."
 
 # Configuration - modify these as needed
 NETWORK="testnet"

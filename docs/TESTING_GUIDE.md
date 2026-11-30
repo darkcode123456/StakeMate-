@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide provides comprehensive instructions for running tests, generating coverage reports, and interpreting security test results for the Checkmate-Escrow smart contract.
+This guide provides comprehensive instructions for running tests, generating coverage reports, and interpreting security test results for the StakeMate smart contract.
 
 ## Quick Start
 

@@ -1,6 +1,4 @@
-import { useState, useEffect } from 'react'
 import { useWallet } from './hooks/useWallet'
-import { ThemeToggle } from './components/ThemeToggle'
 import { WalletConnector } from './components/wallet/WalletConnector'
 import { AdminPanel } from './pages/AdminPanel'
 import { MatchDetailPage } from './pages/MatchDetailPage'
@@ -12,33 +10,14 @@ import './App.css'
 /** Matches deep-links of the form /match/1234 */
 const MATCH_ROUTE = /^\/match\/(\d+)$/
 
-interface Match {
-  matchId: number
-  player1: string
-  player2: string
-  stakeAmount: string
-  token: string
-  status: 'pending' | 'active' | 'completed' | 'cancelled'
-  platform: 'lichess' | 'chessdotcom'
-}
-
 function App() {
   const wallet = useWallet()
-  const [matches, setMatches] = useState<Match[]>([])
-  const [loading, setLoading] = useState(false)
   const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1'
     || window.location.pathname === '/admin'
   const pathname = window.location.pathname
 
   const matchRouteMatch = pathname.match(MATCH_ROUTE)
 
-  useEffect(() => {
-    if (pathname === '/matches' && wallet.connected) {
-      setLoading(true)
-      // TODO: Fetch matches from API
-      setLoading(false)
-    }
-  }, [pathname, wallet.connected])
 
   if (isAdmin) {
     return <AdminPanel wallet={wallet} />
@@ -59,7 +38,7 @@ function App() {
             <WalletConnector wallet={wallet} />
           </div>
         ) : (
-          <MatchList matches={matches} loading={loading} />
+          <MatchList matches={[]} />
         )}
       </main>
     )
@@ -87,7 +66,7 @@ function App() {
   return (
     <main id="landing">
       <ThemeToggle />
-      <h1>Checkmate-Escrow</h1>
+      <h1>StakeMate</h1>
       <p className="tagline">Trustless chess wagering on Stellar — stake, play, get paid instantly.</p>
       <WalletConnector wallet={wallet} />
       {wallet.connected && (

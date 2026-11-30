@@ -2,7 +2,7 @@
 name = "common"
 version = "0.1.0"
 edition = "2021"
-description = "Shared validation helpers for the Checkmate-Escrow contracts"
+description = "Shared validation helpers for the StakeMate contracts"
 repository = "https://github.com/StellarCheckMate/Checkmate-Escrow"
 license = "MIT"
 

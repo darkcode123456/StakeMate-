@@ -1,6 +1,6 @@
 #![no_std]
 
-/// Oracle Contract for Checkmate — verification and consensus for chess match results.
+/// Oracle Contract for StakeMate — verification and consensus for chess match results.
 ///
 /// For a comprehensive reference of all error codes (their numeric values, causes, and recovery
 /// actions), see [`Error Codes Reference`](../../docs/error-codes.md).

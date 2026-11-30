@@ -32,7 +32,6 @@ function makeEvent(overrides: Partial<IndexedEvent> = {}): IndexedEvent {
     player1: 'player1',
     player2: 'player2',
     status: 'active',
-    winner: null,
     stake_amount: '100',
     token: 'native',
     game_id: 'game1',

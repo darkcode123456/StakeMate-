@@ -12,7 +12,7 @@ To target a specific network, pass `--network <name>` to any `stellar contract` 
 
 
 This document describes the required deployment order and initialization steps
-for the Checkmate Escrow smart contracts.
+for the StakeMate smart contracts.
 
 ---
 
@@ -238,7 +238,7 @@ When auth is enabled, configure the scrape job with `basic_auth`:
 
 ```yaml
 scrape_configs:
-  - job_name: checkmate-oracle
+  - job_name: stakemate-oracle
     metrics_path: /metrics
     basic_auth:
       username: prometheus
@@ -684,7 +684,7 @@ You can also pass arguments directly to override environment variables:
 
 ```
 ══════════════════════════════════════════════════════
-  Checkmate-Escrow — Oracle Smoke Test
+  StakeMate — Oracle Smoke Test
 ══════════════════════════════════════════════════════
   Contract : CABC...XYZ
   Oracle   : http://oracle.example.com:8080

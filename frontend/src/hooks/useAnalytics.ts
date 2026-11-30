@@ -29,11 +29,7 @@ export function useAnalytics(
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!userAddress) {
-      setResult(null);
-      return;
-    }
-    if (matchesLoading) return;
+    if (!userAddress || !key || matchesLoading) return;
 
     const cached = cache.get(key);
 

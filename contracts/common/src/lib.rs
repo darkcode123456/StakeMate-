@@ -1,4 +1,4 @@
-//! Shared validation helpers for the Checkmate-Escrow contracts.
+//! Shared validation helpers for the StakeMate contracts.
 //!
 //! This crate hosts validation logic that is reused across contract
 //! entrypoints (payments, monitor records) and off-chain UI links, so the

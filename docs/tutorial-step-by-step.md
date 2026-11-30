@@ -1,11 +1,11 @@
-# 🎓 Checkmate-Escrow Interactive Tutorial
+# 🎓 StakeMate Interactive Tutorial
 
 > **Goal:** Take a brand-new user from zero to a completed, paid-out match on
 > Stellar **testnet** in **under 15 minutes** — with no real money at risk.
 
 This is the guided, hands-on companion to the end-to-end
 [demo walkthrough](../demo/demo-script.md). Where the demo is a terse reference,
-this tutorial is paced for someone seeing Checkmate-Escrow for the first time:
+this tutorial is paced for someone seeing StakeMate for the first time:
 every step explains *what* you are doing, *why* it matters, and *how to know it
 worked*.
 
@@ -68,7 +68,7 @@ Pick the format that suits you — the content is identical across all three:
 
 ## 🔑 Connecting a wallet (browser UI)
 
-The CLI steps in this tutorial interact with the contracts directly via `stellar contract invoke`. If you are using the **browser frontend** instead of the CLI, you need a connected wallet. Checkmate-Escrow supports two options:
+The CLI steps in this tutorial interact with the contracts directly via `stellar contract invoke`. If you are using the **browser frontend** instead of the CLI, you need a connected wallet. StakeMate supports two options:
 
 ### Option A — Freighter (browser extension)
 
@@ -260,7 +260,7 @@ held). See the table in the <a href="../README.md">README</a>.
 
 **What you're doing:** recording the game's outcome and triggering the payout.
 
-**Why it matters:** this is the trustless core of Checkmate-Escrow. Once the
+**Why it matters:** this is the trustless core of StakeMate. Once the
 oracle reports a verified result, the escrow pays the winner the **entire pot**
 in the same transaction — no platform can withhold or delay it.
 

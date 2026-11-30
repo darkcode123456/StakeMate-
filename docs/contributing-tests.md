@@ -1,6 +1,6 @@
-# Writing Tests for Checkmate-Escrow
+# Writing Tests for StakeMate
 
-This guide explains how to write tests for the Checkmate-Escrow smart contracts using Soroban's test environment.
+This guide explains how to write tests for the StakeMate smart contracts using Soroban's test environment.
 
 ## Quick Start
 

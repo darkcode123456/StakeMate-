@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# restore_state.sh — Replay a Checkmate-Escrow state snapshot into a new contract
+# restore_state.sh — Replay a StakeMate state snapshot into a new contract
 #
 # Reads a JSON snapshot produced by backup_state.sh and replays the config
 # and active/pending match state into a freshly deployed contract.
@@ -65,7 +65,7 @@ SNAP_NETWORK=$(jq -r '.network' "$SNAPSHOT_FILE")
 SNAP_TIMESTAMP=$(jq -r '.timestamp' "$SNAPSHOT_FILE")
 SNAP_CONTRACT=$(jq -r '.contract_id' "$SNAPSHOT_FILE")
 
-echo "🔄 Checkmate-Escrow State Restore"
+echo "🔄 StakeMate State Restore"
 echo "   Snapshot:        $SNAPSHOT_FILE"
 echo "   Snapshot time:   $SNAP_TIMESTAMP"
 echo "   Source network:  $SNAP_NETWORK"

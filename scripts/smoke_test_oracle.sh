@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# smoke_test_oracle.sh — Oracle post-deploy sanity check for Checkmate-Escrow
+# smoke_test_oracle.sh — Oracle post-deploy sanity check for StakeMate
 #
 # Verifies that the oracle service is correctly connected to the escrow contract
 # by checking three things:
@@ -60,7 +60,7 @@ OVERALL_FAIL=0
 
 echo ""
 echo "══════════════════════════════════════════════════════"
-echo "  Checkmate-Escrow — Oracle Smoke Test"
+echo "  StakeMate — Oracle Smoke Test"
 echo "══════════════════════════════════════════════════════"
 echo "  Contract : ${CONTRACT_ESCROW:-(not set)}"
 echo "  Oracle   : ${ORACLE_URL}"

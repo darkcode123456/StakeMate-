@@ -65,13 +65,11 @@ describe('WalletConnector', () => {
     render(<WalletConnector wallet={wallet} />);
     fireEvent.click(screen.getByLabelText('Copy address'));
     expect(writeText).toHaveBeenCalledWith(key);
-    expect(screen.getByText('Copied!')).toBeInTheDocument();
+    expect(await screen.findByText('Copied!')).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getByText('Copy address')).toBeInTheDocument();
     }, { timeout: 2000 });
   });
-});
-
   it('shows error message', () => {
     const wallet = makeWallet({ error: 'Freighter extension not detected.' });
     render(<WalletConnector wallet={wallet} />);

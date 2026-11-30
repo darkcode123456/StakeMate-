@@ -1,13 +1,13 @@
-# Prometheus scrape configuration for Checkmate-Escrow
+# Prometheus scrape configuration for StakeMate
 #
 # Include this file (or merge its contents) into your prometheus.yml.
 # See docs/monitoring-setup.md for the full setup guide.
 #
 # Example:
 #   rule_files:
-#     - "checkmate_alerts.yml"
+#     - "stakemate_alerts.yml"
 #   scrape_configs:
-#     - <<: *checkmate_scrape_configs
+#     - <<: *stakemate_scrape_configs
 
 global:
   scrape_interval: 15s
@@ -18,7 +18,7 @@ rule_files:
 
 scrape_configs:
   # Oracle service — exposes /metrics on port 8000
-  - job_name: "checkmate-oracle"
+  - job_name: "stakemate-oracle"
     static_configs:
       - targets: ["oracle-service:8000"]
     metrics_path: /metrics
@@ -27,7 +27,7 @@ scrape_configs:
   # Event indexer instances — exposes indexer_matches_total,
   # indexer_rpc_lag_seconds and indexer_cache_hit_ratio, plus standard
   # process metrics, on /metrics.
-  - job_name: "checkmate-event-indexer"
+  - job_name: "stakemate-event-indexer"
     static_configs:
       - targets:
           - "event-indexer-1:8080"
@@ -36,7 +36,7 @@ scrape_configs:
     scrape_interval: 15s
 
   # WebSocket server
-  - job_name: "checkmate-websocket"
+  - job_name: "stakemate-websocket"
     static_configs:
       - targets: ["websocket-server:8090"]
     metrics_path: /metrics

@@ -1,7 +1,7 @@
 {
   "contract": "EscrowContract",
   "version": "1.0",
-  "description": "Formal state-transition specification for Checkmate-Escrow escrow contract",
+  "description": "Formal state-transition specification for StakeMate escrow contract",
   "match_states": [
     {
       "state": "Pending",

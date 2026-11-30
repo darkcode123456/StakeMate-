@@ -1,4 +1,4 @@
-/// Security-focused tests for Checkmate-Escrow
+/// Security-focused tests for StakeMate
 /// Includes fuzzing, authorization checks, and attack vector coverage
 use super::*;
 

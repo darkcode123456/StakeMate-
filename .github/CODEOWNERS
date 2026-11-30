@@ -1,4 +1,4 @@
-# CODEOWNERS — Reviewer routing for Checkmate-Escrow
+# CODEOWNERS — Reviewer routing for StakeMate
 # Syntax: <pattern> <@owner-or-team>
 # GitHub automatically requests reviews from these owners when a PR touches the matched paths.
 # Replace placeholder handles with real GitHub usernames or team slugs (e.g. @StellarCheckMate/contracts).

@@ -1,13 +1,13 @@
 # Grafana dashboard provisioning
 #
-# Place this file at grafana/provisioning/dashboards/checkmate.yml
+# Place this file at grafana/provisioning/dashboards/stakemate.yml
 
 apiVersion: 1
 
 providers:
-  - name: Checkmate-Escrow
+  - name: StakeMate
     orgId: 1
-    folder: Checkmate
+    folder: StakeMate
     type: file
     disableDeletion: false
     updateIntervalSeconds: 30

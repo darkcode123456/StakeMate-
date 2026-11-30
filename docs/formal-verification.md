@@ -1,6 +1,6 @@
 # Formal Verification Methodology & Safety Invariants
 
-This document describes the formal verification approach for the Checkmate-Escrow smart contract, including the complete list of verified safety invariants, proof methodology, and explicit non-goals.
+This document describes the formal verification approach for the StakeMate smart contract, including the complete list of verified safety invariants, proof methodology, and explicit non-goals.
 
 **Last Updated:** 2026-07-17  
 **Formal Spec:** `/contracts/escrow/formal_spec.json`  
@@ -11,7 +11,7 @@ This document describes the formal verification approach for the Checkmate-Escro
 
 ## Executive Summary
 
-The Checkmate-Escrow escrow contract has been formally verified against 11 critical safety invariants using a Kani-based model-checking harness. **All invariants pass.** No violations were found.
+The StakeMate escrow contract has been formally verified against 11 critical safety invariants using a Kani-based model-checking harness. **All invariants pass.** No violations were found.
 
 | Aspect | Result |
 |--------|--------|

@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Checkmate-Escrow is a trustless chess wagering platform built on Stellar Soroban smart contracts. This document describes the high-level architecture and the stable public API surface.
+StakeMate is a trustless chess wagering platform built on Stellar Soroban smart contracts. This document describes the high-level architecture and the stable public API surface.
 
 ## Components
 
@@ -667,7 +667,7 @@ This is the recommended starting point for anyone performing a contract upgrade 
 
 ### Purpose
 
-`contracts/predict-iq/` is a planned Soroban smart contract that will extend Checkmate-Escrow beyond head-to-head chess wagering into **on-chain prediction markets**. Where the escrow contract settles a single binary outcome (player1 wins, player2 wins, or draw), `predict-iq` is designed to support multi-outcome prediction pools — for example, "will this chess game last more than 40 moves?" or "which player will win the next tournament round?" — where participants stake on one of several possible outcomes and payouts are distributed proportionally to the winning side's share of the pool.
+`contracts/predict-iq/` is a planned Soroban smart contract that will extend StakeMate beyond head-to-head chess wagering into **on-chain prediction markets**. Where the escrow contract settles a single binary outcome (player1 wins, player2 wins, or draw), `predict-iq` is designed to support multi-outcome prediction pools — for example, "will this chess game last more than 40 moves?" or "which player will win the next tournament round?" — where participants stake on one of several possible outcomes and payouts are distributed proportionally to the winning side's share of the pool.
 
 The contract is intended to complement, not replace, the escrow contract. It will share the same oracle infrastructure (the existing `contracts/oracle/` contract) for result verification and will be deployed as a separate contract instance with its own admin and configuration.
 

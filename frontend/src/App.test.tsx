@@ -15,7 +15,7 @@ describe('App Admin Panel Authorization (#1612)', () => {
 
   it('does not detect admin mode without parameters', () => {
     const params = new URLSearchParams('');
-    const pathname = '/';
+    const pathname = new URL('https://stakemate.example/').pathname;
     const isAdmin = params.get('admin') === '1' || pathname === '/admin';
     expect(isAdmin).toBe(false);
   });
@@ -33,15 +33,9 @@ describe('App Admin Panel Authorization (#1612)', () => {
     expect(matchId).toBeNull();
   });
 
-  it('confirms admin authorization is enforced in AdminPanel component', () => {
-    // AdminPanel checks admin.isAdmin before rendering admin controls
-    // This is verified in useAdminContract.test.ts
-    expect(true).toBe(true);
-  });
-
   it('verifies admin URL parameters take precedence over regular routes', () => {
     const adminParams = new URLSearchParams('?admin=1');
-    const pathname = '/match/1234';
+    const pathname = new URL('https://stakemate.example/match/1234').pathname;
 
     const isAdmin = adminParams.get('admin') === '1' || pathname === '/admin';
     const MATCH_ROUTE = /^\/match\/(\d+)$/;

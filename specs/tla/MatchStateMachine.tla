@@ -1,6 +1,6 @@
 --------------------------- MODULE MatchStateMachine ---------------------------
 (***************************************************************************)
-(* Formal specification of the Checkmate-Escrow match state machine.       *)
+(* Formal specification of the StakeMate match state machine.       *)
 (*                                                                        *)
 (* Scope                                                                  *)
 (*   This module models the *escrow lifecycle* of a match: creation,       *)

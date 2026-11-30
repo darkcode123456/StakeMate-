@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { fetchRecentLichessGames, formatGameLabel, InvalidLichessTokenError } from './lichessService';
+import { fetchRecentLichessGames, formatGameLabel, InvalidLichessTokenError, LichessHttpError } from './lichessService';
 
 const NDJSON_RESPONSE = [
   JSON.stringify({
@@ -48,31 +48,31 @@ describe('lichessService', () => {
   });
 
   test('throws InvalidLichessTokenError when the Lichess API responds with a 401', async () => {
-    global.fetch = vi.fn().mockResolvedValue({
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       ok: false,
       status: 401,
       statusText: 'Unauthorized',
-    }) as unknown as typeof fetch;
+    }));
 
     await expect(fetchRecentLichessGames('TestPlayer')).rejects.toThrow(InvalidLichessTokenError);
     await expect(fetchRecentLichessGames('TestPlayer')).rejects.toThrow('Invalid Lichess API token');
   });
 
   test('throws when the Lichess API responds with an error', async () => {
-    global.fetch = vi.fn().mockResolvedValue({
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       ok: false,
       status: 404,
       statusText: 'Not Found',
-    }) as unknown as typeof fetch;
+    }));
 
     await expect(fetchRecentLichessGames('missinguser')).rejects.toThrow('Not Found');
   });
 
-  test('exposes a typed HTTP error on 401', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 401, statusText: 'Unauthorized' })));
+  test('exposes a typed HTTP error on 404', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 404, statusText: 'Not Found' })));
     const request = fetchRecentLichessGames('TestPlayer');
     await expect(request).rejects.toBeInstanceOf(LichessHttpError);
-    await expect(request).rejects.toMatchObject({ status: 401, message: expect.stringContaining('Unauthorized') });
+    await expect(request).rejects.toMatchObject({ status: 404, message: expect.stringContaining('Not Found') });
   });
 
   test('formatGameLabel includes id, opponent, and result', () => {

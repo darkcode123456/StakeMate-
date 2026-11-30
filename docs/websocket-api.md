@@ -1,6 +1,6 @@
 # WebSocket API — Real-Time Match Updates
 
-The Checkmate-Escrow WebSocket server (`services/websocket-server`) delivers
+The StakeMate WebSocket server (`services/websocket-server`) delivers
 real-time match events over a persistent WebSocket connection.
 
 **Protocol version:** `1`  

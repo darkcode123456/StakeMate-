@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'checkmate-escrow-theme';
+const STORAGE_KEY = 'stakemate-theme';
 
 function getSystemPreference(): Theme {
   if (typeof window === 'undefined' || !window.matchMedia) return 'light';
@@ -11,7 +11,8 @@ function getSystemPreference(): Theme {
 
 function getStoredTheme(): Theme | null {
   if (typeof window === 'undefined') return null;
-  const stored = window.localStorage.getItem(STORAGE_KEY);
+  const stored = window.localStorage.getItem(STORAGE_KEY)
+    ?? window.localStorage.getItem('checkmate-escrow-theme');
   return stored === 'dark' || stored === 'light' ? stored : null;
 }
 

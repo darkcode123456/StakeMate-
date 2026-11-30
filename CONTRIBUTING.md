@@ -1,6 +1,6 @@
-# Contributing to Checkmate-Escrow
+# Contributing to StakeMate
 
-Thanks for your interest in contributing to Checkmate-Escrow! This guide will help you get started.
+Thanks for your interest in contributing to StakeMate! This guide will help you get started.
 
 ## Getting Started
 
@@ -16,8 +16,8 @@ Thanks for your interest in contributing to Checkmate-Escrow! This guide will he
 1. Fork the repository
 2. Clone your fork:
    ```bash
-   git clone https://github.com/your-username/checkmate-escrow.git
-   cd checkmate-escrow
+   git clone https://github.com/your-username/stakemate.git
+   cd stakemate
    ```
 3. Set up your environment:
    ```bash
@@ -350,7 +350,7 @@ For changes to the off-chain oracle service, see [docs/CONTRIBUTING_ORACLE.md](d
 
 ## Drips Wave Contributions
 
-Checkmate-Escrow participates in Drips Wave contributor funding. Issues labeled `wave-ready` are eligible for funding:
+StakeMate participates in Drips Wave contributor funding. Issues labeled `wave-ready` are eligible for funding:
 
 - `trivial` (100 points): Documentation, simple tests, minor fixes
 - `medium` (150 points): Oracle helpers, validation logic, moderate features

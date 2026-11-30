@@ -1,6 +1,6 @@
 # Threat Model & Security
 
-This document outlines the security considerations, trust assumptions, and risk mitigations for the Checkmate-Escrow smart contracts on Stellar Soroban.
+This document outlines the security considerations, trust assumptions, and risk mitigations for the StakeMate smart contracts on Stellar Soroban.
 
 ## Table of Contents
 
@@ -407,7 +407,7 @@ const signedXdr = await wallet.sign(txXdr);
 
 ### Cross-Site Scripting (XSS) Prevention
 
-XSS attacks on the Checkmate-Escrow frontend can compromise the wallet connection flow, allowing attackers to redirect transactions, steal signing requests, or intercept signed transactions.
+XSS attacks on the StakeMate frontend can compromise the wallet connection flow, allowing attackers to redirect transactions, steal signing requests, or intercept signed transactions.
 
 #### Content Security Policy (CSP) Headers
 
@@ -495,7 +495,7 @@ const showError = (message: string) => {
 
 #### Wallet Security Model
 
-Checkmate-Escrow supports **Freighter** and **Albedo** for signing. Both wallets implement the following security principles:
+StakeMate supports **Freighter** and **Albedo** for signing. Both wallets implement the following security principles:
 
 1. **No Private Key Export**: Private keys are never exposed to the frontend or user
 2. **Explicit User Approval**: Every transaction requires explicit user approval in the wallet UI
@@ -845,5 +845,4 @@ For security-related issues or concerns:
 ## Version History
 
 - **v1.0.0**: Initial security documentation
-- **Last Updated**: May 28, 2026</content>
-<parameter name="filePath">/home/farouq/Desktop/Checkmate-Escrow/docs/security.md
+- **Last Updated**: May 28, 2026

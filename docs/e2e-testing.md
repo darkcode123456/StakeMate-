@@ -1,6 +1,6 @@
 # End-to-End Testing Guide
 
-Checkmate-Escrow has two end-to-end test suites:
+StakeMate has two end-to-end test suites:
 
 1. **Sandboxed lifecycle suite** (`e2e-tests/`) — deploys the *release WASM
    artifacts* into an in-process Soroban host and drives a complete match from

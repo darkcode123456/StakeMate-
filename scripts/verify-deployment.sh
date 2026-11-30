@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checkmate-Escrow post-deployment verification
+# StakeMate post-deployment verification
 set -euo pipefail
 
 usage() {

@@ -1,6 +1,6 @@
 # 🛠️ Local Development Setup
 
-Get Checkmate-Escrow running on your machine in minutes. This guide covers setting up the smart contracts, frontend, and supporting services.
+Get StakeMate running on your machine in minutes. This guide covers setting up the smart contracts, frontend, and supporting services.
 
 ## Prerequisites
 
@@ -18,8 +18,8 @@ Get Checkmate-Escrow running on your machine in minutes. This guide covers setti
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/StellarCheckMate/Checkmate-Escrow.git
-cd Checkmate-Escrow
+git clone https://github.com/StellarCheckMate/Checkmate-Escrow.git StakeMate
+cd StakeMate
 ```
 
 ### 2. Build smart contracts
@@ -442,7 +442,7 @@ Each test starts a `MockServer`, registers expected requests/responses (e.g. a c
 ## Project Structure
 
 ```
-Checkmate-Escrow/
+StakeMate/
 ├── contracts/
 │   ├── escrow/          # Main escrow smart contract
 │   │   ├── src/

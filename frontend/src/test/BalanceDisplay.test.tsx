@@ -12,9 +12,8 @@ describe('BalanceDisplay', () => {
   it('renders loading state', () => {
     vi.mocked(useBalance).mockReturnValue({
       balance: null,
-      raw: null,
-      decimals: null,
-      formatted: null,
+      rawBalance: null,
+      decimals: 7,
       loading: true,
       error: null,
     });
@@ -27,9 +26,8 @@ describe('BalanceDisplay', () => {
   it('renders balance value', () => {
     vi.mocked(useBalance).mockReturnValue({
       balance: '100.5',
-      raw: '1005000000',
+      rawBalance: '1005000000',
       decimals: 7,
-      formatted: '100.5',
       loading: false,
       error: null,
     });
@@ -42,9 +40,8 @@ describe('BalanceDisplay', () => {
   it('renders error state', () => {
     vi.mocked(useBalance).mockReturnValue({
       balance: null,
-      raw: null,
-      decimals: null,
-      formatted: null,
+      rawBalance: null,
+      decimals: 7,
       loading: false,
       error: 'Failed to fetch',
     });
@@ -57,9 +54,8 @@ describe('BalanceDisplay', () => {
   it('scales raw balance by token decimals', () => {
     vi.mocked(useBalance).mockReturnValue({
       balance: '1',
-      raw: '10000000',
+      rawBalance: '10000000',
       decimals: 7,
-      formatted: '1',
       loading: false,
       error: null,
     });

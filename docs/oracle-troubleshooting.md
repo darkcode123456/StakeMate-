@@ -1,7 +1,7 @@
 # Oracle Troubleshooting Guide
 
 This guide covers the most common failure scenarios operators encounter when
-running the Checkmate-Escrow oracle service and provides concrete remediation
+running the StakeMate oracle service and provides concrete remediation
 steps for each.
 
 For general oracle architecture and configuration, see

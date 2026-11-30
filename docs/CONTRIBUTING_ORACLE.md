@@ -1,6 +1,6 @@
 # Contributing to the Oracle Service
 
-This guide explains patterns and conventions for contributors working on the off-chain oracle service that bridges Chess.com and Lichess APIs to the Checkmate-Escrow smart contracts.
+This guide explains patterns and conventions for contributors working on the off-chain oracle service that bridges Chess.com and Lichess APIs to the StakeMate smart contracts.
 
 ## Why this guide exists
 
@@ -28,8 +28,8 @@ Use this document whenever you are modifying the oracle service, adding platform
 
 ```bash
 # Clone the repository
-git clone https://github.com/Jay989810/checkmate-escrow.git
-cd checkmate-escrow
+git clone https://github.com/Jay989810/checkmate-escrow.git StakeMate
+cd StakeMate
 
 # Build the oracle service
 cargo build -p oracle --release

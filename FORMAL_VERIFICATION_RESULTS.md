@@ -4,7 +4,7 @@
 
 **Overall Status:** ✅ **CONTRACT PASSES ALL CRITICAL INVARIANTS**
 
-Formal verification of the Checkmate-Escrow escrow contract's state machine and 10 critical safety invariants using the Kani-based model-checking harness reveals:
+Formal verification of the StakeMate escrow contract's state machine and 10 critical safety invariants using the Kani-based model-checking harness reveals:
 
 - **0 violations found** in critical safety invariants (INV-1 through INV-10)
 - **1 design pattern issue identified** in deferred payout paths (mitigated but flagged for correction)
@@ -376,8 +376,8 @@ The formal verification harness covers:
 7. **Re-entry protection:** Malicious token scenarios
 
 **Test Locations:**
-- `/workspaces/Checkmate-Escrow/contracts/escrow/src/kani_harness.rs` (490 lines)
-- `/workspaces/Checkmate-Escrow/contracts/escrow/src/formal_verification_tests.rs` (existing)
+- `/workspaces/StakeMate/contracts/escrow/src/kani_harness.rs` (490 lines)
+- `/workspaces/StakeMate/contracts/escrow/src/formal_verification_tests.rs` (existing)
 
 ---
 
@@ -413,7 +413,7 @@ Risk: NONE (cleanup only)
 
 ## Conclusion
 
-The Checkmate-Escrow escrow contract **passes formal verification** of all critical safety invariants. The state machine is properly guarded, authorization boundaries are enforced, and fund conservation is verified across all paths.
+The StakeMate escrow contract **passes formal verification** of all critical safety invariants. The state machine is properly guarded, authorization boundaries are enforced, and fund conservation is verified across all paths.
 
 One design pattern inconsistency was identified in deferred payout paths (`finalize_match` and `resolve_dispute_by_vote`) that should be corrected to follow the safer CEI pattern used in `submit_result()`. This is a defensive design improvement, not a critical fix.
 

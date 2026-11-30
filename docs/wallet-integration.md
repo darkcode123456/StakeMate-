@@ -1,6 +1,6 @@
 # Wallet Integration Guide
 
-Checkmate-Escrow supports **Freighter** and **Albedo** for transaction signing. No private keys are ever stored or transmitted — all signing happens inside the wallet extension or popup.
+StakeMate supports **Freighter** and **Albedo** for transaction signing. No private keys are ever stored or transmitted — all signing happens inside the wallet extension or popup.
 
 ## Supported Wallets
 

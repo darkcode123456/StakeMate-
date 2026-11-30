@@ -21,8 +21,8 @@ describe('MatchDetail - Copy Link', () => {
   });
 
   it('builds the correct deep-link URL', () => {
-    expect(buildMatchLink(1234, 'https://app.checkmate-escrow.xyz')).toBe(
-      'https://app.checkmate-escrow.xyz/match/1234',
+    expect(buildMatchLink(1234, 'https://app.stakemate.example')).toBe(
+      'https://app.stakemate.example/match/1234',
     );
   });
 

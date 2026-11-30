@@ -108,11 +108,11 @@ systemctl start event-indexer-leader-1
 ### Post-Deployment Verification (Phase 2)
 ```bash
 # Check 1: ingestion_state exists and advancing
-psql -d checkmate-escrow -c "SELECT contract_id, last_polled_ledger, last_polled_at FROM ingestion_state;"
+psql -d stakemate -c "SELECT contract_id, last_polled_ledger, last_polled_at FROM ingestion_state;"
 # Expected: rows present, last_polled_ledger increasing, last_polled_at recent
 
 # Check 2: No new duplicate events
-psql -d checkmate-escrow -c "
+psql -d stakemate -c "
   SELECT COUNT(*) as duplicate_groups
   FROM (SELECT ledger_sequence, txn_hash, COUNT(*) as cnt
         FROM events WHERE reorg_invalidated_at IS NULL
@@ -121,11 +121,11 @@ psql -d checkmate-escrow -c "
 # Expected: 0 (or same as pre-deployment)
 
 # Check 3: Reorg events table (should be empty unless real reorg)
-psql -d checkmate-escrow -c "SELECT COUNT(*) as reorg_count FROM reorg_events;"
+psql -d stakemate -c "SELECT COUNT(*) as reorg_count FROM reorg_events;"
 # Expected: 0 (unless Soroban had actual issue)
 
 # Check 4: Event count stable
-psql -d checkmate-escrow -c "SELECT COUNT(*) FROM events;"
+psql -d stakemate -c "SELECT COUNT(*) FROM events;"
 # Expected: stable or slow growth (not exponential)
 
 # Check 5: No error logs
@@ -193,21 +193,21 @@ cat /tmp/duplicates-report.txt
 ### Pre-Migration (Backup Phase)
 ```bash
 # 1. Full database backup (this is critical!)
-pg_dump -Fc checkmate-escrow > /backups/checkmate-escrow-$(date +%Y%m%d-%H%M%S).dump
+pg_dump -Fc stakemate > /backups/stakemate-$(date +%Y%m%d-%H%M%S).dump
 # Verify backup exists and is not empty
-ls -lh /backups/checkmate-escrow-*.dump | tail -1
+ls -lh /backups/stakemate-*.dump | tail -1
 
 # 2. Test restore on staging (to verify backup integrity)
-createdb checkmate-escrow-restore-test
-pg_restore -d checkmate-escrow-restore-test /backups/checkmate-escrow-*.dump
-psql -d checkmate-escrow-restore-test -c "SELECT COUNT(*) FROM events;"
+createdb stakemate-restore-test
+pg_restore -d stakemate-restore-test /backups/stakemate-*.dump
+psql -d stakemate-restore-test -c "SELECT COUNT(*) FROM events;"
 # Expected: same count as production
 
 # 3. Drop test database
-dropdb checkmate-escrow-restore-test
+dropdb stakemate-restore-test
 
 # 4. Prepare backup location (keep recent backups)
-ls -lh /backups/ | grep checkmate-escrow
+ls -lh /backups/ | grep stakemate
 ```
 
 ### Maintenance Window: Stop Services
@@ -248,14 +248,14 @@ grep -i "error\|failed" /tmp/migration.log
 # Expected: no errors
 
 # 5. Verify results
-psql -d checkmate-escrow -c "SELECT COUNT(*) as total, COUNT(DISTINCT id) as unique_ids FROM events WHERE reorg_invalidated_at IS NULL;"
+psql -d stakemate -c "SELECT COUNT(*) as total, COUNT(DISTINCT id) as unique_ids FROM events WHERE reorg_invalidated_at IS NULL;"
 # Expected: total == unique_ids (all deduplicated)
 ```
 
 ### Maintenance Window: Post-Migration Maintenance
 ```bash
 # 1. Rebuild indices (faster queries after dedup)
-psql -d checkmate-escrow << EOF
+psql -d stakemate << EOF
 REINDEX INDEX CONCURRENTLY idx_events_match_id;
 REINDEX INDEX CONCURRENTLY idx_events_player1;
 REINDEX INDEX CONCURRENTLY idx_events_player2;
@@ -264,14 +264,14 @@ VACUUM ANALYZE events;
 EOF
 
 # 2. Check database health
-psql -d checkmate-escrow -c "
+psql -d stakemate -c "
   SELECT pg_size_pretty(pg_total_relation_size('events')) as events_size,
          pg_size_pretty(pg_total_relation_size('public')) as total_size;
 "
 # Note: size should be smaller than pre-migration due to deduplication
 
 # 3. Verify no orphaned data
-psql -d checkmate-escrow -c "
+psql -d stakemate -c "
   SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename;
 "
 # Expected: events, ingestion_state, reorg_events, leader_state
@@ -291,7 +291,7 @@ systemctl status event-indexer-* | grep "active (running)"
 
 # 4. Verify ingestion resumed
 sleep 30
-psql -d checkmate-escrow -c "SELECT last_polled_at FROM ingestion_state ORDER BY last_polled_at DESC LIMIT 1;"
+psql -d stakemate -c "SELECT last_polled_at FROM ingestion_state ORDER BY last_polled_at DESC LIMIT 1;"
 # Expected: recent (within last 30 seconds)
 
 # 5. Notify users
@@ -301,7 +301,7 @@ psql -d checkmate-escrow -c "SELECT last_polled_at FROM ingestion_state ORDER BY
 ### Post-Migration Verification (Phase 3)
 ```bash
 # Check 1: Duplication eliminated
-psql -d checkmate-escrow -c "
+psql -d stakemate -c "
   SELECT COUNT(*) as duplicate_groups
   FROM (SELECT ledger_sequence, txn_hash, COUNT(*) as cnt
         FROM events WHERE reorg_invalidated_at IS NULL
@@ -310,15 +310,15 @@ psql -d checkmate-escrow -c "
 # Expected: 0 (no duplicates)
 
 # Check 2: Event count unchanged
-psql -d checkmate-escrow -c "SELECT COUNT(*) FROM events WHERE reorg_invalidated_at IS NULL;"
+psql -d stakemate -c "SELECT COUNT(*) FROM events WHERE reorg_invalidated_at IS NULL;"
 # Expected: same as pre-migration
 
 # Check 3: No data loss
-psql -d checkmate-escrow -c "SELECT COUNT(DISTINCT match_id) FROM events;"
+psql -d stakemate -c "SELECT COUNT(DISTINCT match_id) FROM events;"
 # Expected: same as pre-migration
 
 # Check 4: IDs are deterministic
-psql -d checkmate-escrow -c "
+psql -d stakemate -c "
   SELECT ledger_sequence, txn_hash, COUNT(*) as id_count
   FROM events
   WHERE reorg_invalidated_at IS NULL
@@ -328,7 +328,7 @@ psql -d checkmate-escrow -c "
 # Expected: 0 rows (no duplicate (ledger, txn_hash) pairs)
 
 # Check 5: Ingestion healthy
-psql -d checkmate-escrow -c "SELECT COUNT(*) FROM ingestion_state WHERE last_error IS NOT NULL;"
+psql -d stakemate -c "SELECT COUNT(*) FROM ingestion_state WHERE last_error IS NOT NULL;"
 # Expected: 0 (no errors)
 
 # Check 6: API works
@@ -362,8 +362,8 @@ systemctl start event-indexer-*
 # Database unchanged; try again after debugging
 
 # If migration completes but corruption detected
-dropdb checkmate-escrow
-pg_restore -d checkmate-escrow /backups/checkmate-escrow-YYYYMMDD-HHMMSS.dump
+dropdb stakemate
+pg_restore -d stakemate /backups/stakemate-YYYYMMDD-HHMMSS.dump
 # Restore from backup; minimal data loss (only events since backup)
 ```
 

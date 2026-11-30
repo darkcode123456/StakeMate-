@@ -1,5 +1,5 @@
 /**
- * Checkmate-Escrow WebSocket Server — Shared Types
+ * StakeMate WebSocket Server — Shared Types
  *
  * Protocol version: 1
  *

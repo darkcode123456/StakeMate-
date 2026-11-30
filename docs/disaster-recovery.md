@@ -1,6 +1,6 @@
-# Disaster Recovery — Checkmate-Escrow
+# Disaster Recovery — StakeMate
 
-This document describes how to back up and restore Checkmate-Escrow contract
+This document describes how to back up and restore StakeMate contract
 state, and what to do when the worst happens.
 
 ---
@@ -85,7 +85,7 @@ The following state cannot be replayed without player signatures:
 ./scripts/backup_state.sh testnet
 
 # Custom output directory
-./scripts/backup_state.sh testnet /var/backups/checkmate
+./scripts/backup_state.sh testnet /var/backups/stakemate
 
 # Mainnet
 ./scripts/backup_state.sh mainnet
@@ -103,7 +103,7 @@ Set `S3_BUCKET` before running the script and ensure AWS credentials are
 available in the environment:
 
 ```bash
-export S3_BUCKET=s3://my-org-backups/checkmate-escrow
+export S3_BUCKET=s3://my-org-backups/stakemate
 ./scripts/backup_state.sh mainnet
 ```
 

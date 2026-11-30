@@ -32,6 +32,10 @@ const TEST_CONFIG: ServerConfig = {
   rateLimitMaxSubscribes: 1_000,  // generous for load test
   rateLimitWindowMs: 60_000,
   maxSubscriptionsPerClient: 50,
+  maxPayloadBytes: 16_384,
+  allowedOrigins: ['*'],
+  maxConnectionsPerIp: 100,
+  trustXForwardedFor: false,
   logLevel: 'warn',               // suppress noise during load test
 };
 

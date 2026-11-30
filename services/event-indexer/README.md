@@ -1,6 +1,6 @@
 # Event Indexer Service — Horizontally Scalable
 
-A high-performance, horizontally-scalable Soroban event indexing service for the Checkmate Escrow contract. Supports **multi-instance clusters** with PostgreSQL backend, distributed leader election, read-replica support, and deterministic LRU caching.
+A high-performance, horizontally-scalable Soroban event indexing service for the StakeMate contract. Supports **multi-instance clusters** with PostgreSQL backend, distributed leader election, read-replica support, and deterministic LRU caching.
 
 ---
 
